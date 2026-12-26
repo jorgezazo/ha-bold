@@ -12,6 +12,7 @@
     }
   ],
   "codeowners": [
+    "@jorgezazo",
     "@sibartlett"
   ],
   "config_flow": true,
@@ -25,10 +26,9 @@
       "hostname": "bold-connect*"
     }
   ],
-  "documentation": "https://github.com/sibartlett/ha-bold",
+  "documentation": "https://github.com/jorgezazo/ha-bold/blob/main/docs/bold-puerta.md",
   "integration_type": "hub",
   "iot_class": "cloud_push",
-  "issue_tracker": "https://github.com/sibartlett/ha-bold/issues",
   "requirements": [],
-  "version": "1.3.0"
+  "version": "1.3.1"
 }

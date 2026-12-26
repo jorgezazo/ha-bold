@@ -4,6 +4,15 @@ Esta variante de ha-bold 1.3.0 prepara una conexión Bluetooth con un cilindro
 cuando se pulsa el botón de una cancela. Para activar el pomo hace falta
 una orden de apertura. Los demás cilindros mantienen el comportamiento original.
 
+## Actualizaciones
+
+La versión 1.3.1 de este fork empaqueta Bold Puerta v3. Para recibir las
+versiones de esta variante, añade `https://github.com/jorgezazo/ha-bold`
+al Marketplace y comprueba el propietario en **Ver código fuente**. Los
+números de versión del fork y del proyecto original son independientes.
+Cada nueva versión del fork debe incluir el archivo `bold.zip` con
+`manifest.json` en la raíz y sin datos privados.
+
 ## Configuración local
 
 1. Guarda una copia de tu configuración y de la carpeta de la integración.
