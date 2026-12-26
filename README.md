@@ -1,5 +1,10 @@
 # Bold Smart Lock for Home Assistant
 
+> **Fork de jorgezazo · Bold Puerta v3** sobre [ha-bold 1.3.0](https://github.com/sibartlett/ha-bold/tree/v1.3.0).
+> Añade preconexión Bluetooth al pulsar una cancela, reintentos y diagnóstico para un cilindro.
+> La preparación por sí sola nunca activa la cerradura. [Configuración del fork](docs/bold-puerta.md).
+> Los enlaces de HACS y las versiones que aparecen debajo pertenecen al proyecto original.
+
 [![HACS](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz)
 [![Release](https://img.shields.io/github/v/release/sibartlett/ha-bold)](https://github.com/sibartlett/ha-bold/releases)
 [![Tests](https://github.com/sibartlett/ha-bold/actions/workflows/tests.yml/badge.svg)](https://github.com/sibartlett/ha-bold/actions/workflows/tests.yml)

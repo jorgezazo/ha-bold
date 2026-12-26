@@ -231,6 +231,8 @@ async def async_send_command(
     command_payload: bytes,
     *,
     timeout: float,
+    connected_client: Any = None,
+    before_command: Callable[[], None] | None = None,
     disconnect_later: Callable[[Coroutine[Any, Any, None]], None] | None = None,
 ) -> int:
     """Connect to a lock, and send it a command.
@@ -248,11 +250,15 @@ async def async_send_command(
 
     try:
         async with asyncio.timeout(timeout):
-            client = await establish_connection(
-                BleakClientWithServiceCache,
-                ble_device,
-                ble_device.name or ble_device.address,
-                max_attempts=2,
+            client = (
+                connected_client
+                if connected_client is not None
+                else await establish_connection(
+                    BleakClientWithServiceCache,
+                    ble_device,
+                    ble_device.name or ble_device.address,
+                    max_attempts=2,
+                )
             )
             try:
 
@@ -265,6 +271,8 @@ async def async_send_command(
                     lambda _characteristic, data: session.data_received(bytes(data)),
                 )
                 await session.handshake(handshake_key, handshake_payload)
+                if before_command is not None:
+                    before_command()
                 result = await session.command(command_payload)
             except BaseException:
                 await client.disconnect()

@@ -18,6 +18,7 @@ from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.util import dt as dt_util
 
+from .bold_access import load_entry_config
 from .boldsmartlock import BoldClient
 from .const import BATTERY_VOLTAGE_HISTORY, BLUETOOTH_KEYS_REFRESH_INTERVAL, DOMAIN
 from .coordinator import (
@@ -70,7 +71,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: BoldConfigEntry) -> bool
     events = BoldEventCoordinator(hass, entry, client, [])
     bluetooth_keys = BoldBluetoothKeys(hass, entry.entry_id, client)
     await bluetooth_keys.async_load()
+    cylinder, gate = await hass.async_add_executor_job(
+        load_entry_config, hass.config.path("bold_entry.json")
+    )
     entry.runtime_data = BoldRuntimeData(
+        entry_cylinder=cylinder,
+        entry_gate=gate,
         client=client,
         devices=devices,
         events=events,

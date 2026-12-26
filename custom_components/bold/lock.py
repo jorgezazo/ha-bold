@@ -35,6 +35,7 @@ from homeassistant.helpers.restore_state import (
 )
 from homeassistant.util import dt as dt_util
 
+from .bold_access import EntryMixin
 from .boldsmartlock import (
     COMMAND_ACTIVATE,
     COMMAND_DEACTIVATE,
@@ -73,7 +74,11 @@ async def async_setup_entry(
         entry,
         async_add_entities,
         lambda device: (
-            [BoldLock(data, device)]
+            [
+                EntryLock(data, device)
+                if device.is_lock and device.id == data.entry_cylinder
+                else BoldLock(data, device)
+            ]
             if (device.is_lock and (device.remote_access or data.bluetooth.enabled))
             or device.is_door_connect
             else []
@@ -482,3 +487,7 @@ class BoldLock(BoldEntity, LockEntity, RestoreEntity):
     def _expired(self, _now: datetime) -> None:
         self._unsub_expiry = None
         self.async_write_ha_state()
+
+
+class EntryLock(EntryMixin, BoldLock):
+    """Guarded access for the selected entrance cylinder."""

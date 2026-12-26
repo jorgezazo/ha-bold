@@ -458,3 +458,28 @@ def test_parse_malformed_keys() -> None:
     )
     assert list(keys) == [1]
     assert keys[1].commands == {}
+
+
+async def test_preconnected_client_checks_before_command() -> None:
+    """Check that the reuse path calls the guard before issuing one command."""
+    lock = FakeLock()
+    client = FakeBleakClient(lock)
+
+    def guard() -> None:
+        assert lock.commands == []
+
+    check = MagicMock(side_effect=guard)
+    with patch("bleak_retry_connector.establish_connection") as connect:
+        await async_send_command(
+            SimpleNamespace(name="lock", address=ADDRESS),
+            HANDSHAKE_KEY,
+            HANDSHAKE_PAYLOAD,
+            ACTIVATE_COMMAND,
+            timeout=5,
+            connected_client=client,
+            before_command=check,
+        )
+    connect.assert_not_called()
+    check.assert_called_once_with()
+    assert lock.commands == [ACTIVATE_COMMAND]
+    assert client.disconnected

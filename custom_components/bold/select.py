@@ -6,6 +6,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
+from .bold_access import OPTIONS, EntryOption
 from .boldsmartlock import BoldDevice
 from .coordinator import BoldConfigEntry, BoldRuntimeData
 from .entity import BoldEntity, async_add_device_entities
@@ -30,7 +31,10 @@ async def async_setup_entry(
             and device.remote_access
             and device.gateway_id is not None
         ):
-            return [BoldUnlockMethodSelect(data, device)]
+            items: list[SelectEntity] = [BoldUnlockMethodSelect(data, device)]
+            if device.id == data.entry_cylinder:
+                items.extend(EntryOption(data, device, key) for key in OPTIONS)
+            return items
         return []
 
     async_add_device_entities(entry, async_add_entities, create_entities)

@@ -1,9 +1,10 @@
 """Data update coordinators for the Bold integration."""
 
 from collections import deque
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 import logging
+from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
@@ -59,6 +60,9 @@ class BoldRuntimeData:
     # Each linked lock's door sensor, by Bold device ID, as set up: its entity
     # registry ID, or its entity ID if it isn't in the registry.
     door_sensors: dict[int, str]
+    entry_cylinder: int | None = None
+    entry_gate: str = ""
+    entry_options: dict[str, Any] = field(default_factory=dict)
 
 
 def door_sensors(entry: ConfigEntry) -> dict[int, str]:
