@@ -108,3 +108,30 @@ async def test_unknown_signal_level(
         "critical",
         "good",
     ]
+
+
+@pytest.mark.parametrize(
+    ("setting", "expected"),
+    [(0, "0"), (3, "3"), (True, STATE_UNKNOWN), (None, STATE_UNKNOWN)],
+)
+async def test_range_boost(
+    hass: HomeAssistant,
+    setup_credentials: None,
+    mock_config_entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    entity_registry: er.EntityRegistry,
+    setting: int | None,
+    expected: str,
+) -> None:
+    """Preserve the diagnostic sensor ID and numeric values including zero."""
+    device = {**LOCK, "settings": {**LOCK.get("settings", {}), "rangeBoost": setting}}
+    aioclient_mock.get(f"{API_URL}/v2/devices", json=[device, GATEWAY])
+    aioclient_mock.get(f"{API_URL}/v2/events", json=[])
+    mock_config_entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+    entity_id = entity_registry.async_get_entity_id("sensor", "bold", "1_range_boost")
+    assert entity_id and hass.states.get(entity_id).state == expected
+    assert (
+        entity_registry.async_get_entity_id("sensor", "bold", "2_range_boost") is None
+    )

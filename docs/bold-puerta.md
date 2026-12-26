@@ -6,7 +6,9 @@ una orden de apertura. Los demás cilindros mantienen el comportamiento original
 
 ## Actualizaciones
 
-La versión 1.3.1 de este fork empaqueta Bold Puerta v3. Para recibir las
+La versión 1.3.2 de este fork incluye Bold Puerta v3 y recupera el sensor
+«Potencia Bluetooth del pomo». Muestra el ajuste de alcance que comunica
+el cilindro en su escala original, sin convertirlo a dBm. Para recibir las
 versiones de esta variante, añade `https://github.com/jorgezazo/ha-bold`
 al Marketplace y comprueba el propietario en **Ver código fuente**. Los
 números de versión del fork y del proyecto original son independientes.

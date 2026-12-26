@@ -57,6 +57,7 @@ async def async_setup_entry(
                 for description in REPORTED_SENSORS
             )
         if device.is_lock:
+            entities.append(BoldRangeBoostSensor(coordinator, device, "range_boost"))
             entities.append(
                 BoldBatteryLevelSensor(coordinator, device, "battery_level")
             )
@@ -289,3 +290,18 @@ class BoldReportedSensor(BoldEventEntity, RestoreSensor):
                 and (value := self.entity_description.value_fn(event)) is not None
             ):
                 self._attr_native_value = value
+
+
+class BoldRangeBoostSensor(BoldEntity, SensorEntity):
+    """Bluetooth range setting reported by Bold, in its original scale."""
+
+    _attr_name = "Potencia Bluetooth del pomo"
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_icon = "mdi:bluetooth-settings"
+
+    @property
+    def native_value(self) -> int | None:
+        """Return the raw range setting when the device reports it."""
+        settings = self.device.raw.get("settings")
+        value = settings.get("rangeBoost") if isinstance(settings, dict) else None
+        return value if type(value) is int else None
